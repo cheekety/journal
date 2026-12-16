@@ -1,0 +1,15 @@
+services:
+  journal:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data                      # entries.json, uploaded photos, thumbnails
+      - /path/to/your/photos:/photos:ro   # optional: local photo library (read-only)
+    environment:
+      LOCAL_PHOTOS_DIR: /photos
+      # JOURNAL_PASSWORD: change-me                  # optional: password-protect the journal
+      # NEXTCLOUD_URL: https://cloud.example.com     # optional: browse your Nextcloud photos
+      # NEXTCLOUD_USER: alice
+      # NEXTCLOUD_APP_PASSWORD: xxxxx-xxxxx-xxxxx-xxxxx-xxxxx

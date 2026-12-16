@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='5' y='3' width='22' height='26' rx='3' fill='%23b5543a'/><rect x='9' y='9' width='14' height='2' fill='%23fff'/><rect x='9' y='14' width='10' height='2' fill='%23fff'/></svg>">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="bar">
+  <h1>Journal</h1>
+  <input id="search" type="search" placeholder="Search entries…" title="Search (/). Enter jumps to the next match, Shift+Enter to the previous." autocomplete="off">
+  <div class="zoom" role="group" aria-label="Zoom">
+    <button id="zoomOut" title="Zoom out (−)">−</button>
+    <span id="zoomLabel">Months</span>
+    <button id="zoomIn" title="Zoom in (+)">+</button>
+  </div>
+  <button id="todayBtn" title="Jump to today (T)">Today</button>
+  <button id="newBtn" class="primary" title="New entry (N)">+ New entry</button>
+</header>
+
+<main id="timeline" tabindex="0" aria-label="Timeline. Drag, scroll, or use arrow keys to move.">
+  <div id="ticks"></div>
+  <div id="world"></div>
+  <div id="empty" hidden>
+    <p>No entries yet.</p>
+    <button class="primary" onclick="openEditor()">Write your first entry</button>
+  </div>
+</main>
+
+<footer class="overview">
+  <canvas id="overview" aria-label="Overview: drag to move through the whole journal"></canvas>
+  <div class="hint">Drag or scroll to move · Shift+scroll moves up/down · Ctrl+scroll or +/− to zoom · drag the bar above to jump</div>
+</footer>
+
+<!-- view entry -->
+<dialog id="viewDlg" class="sheet">
+  <article>
+    <header>
+      <div><time id="vDate"></time><h2 id="vTitle"></h2></div>
+      <div class="actions">
+        <button id="vEdit">Edit</button>
+        <button id="vDelete" class="danger">Delete</button>
+        <button class="close" data-close aria-label="Close">×</button>
+      </div>
+    </header>
+    <div id="vBody" class="body"></div>
+    <div id="vPhotos" class="photo-grid"></div>
+  </article>
+</dialog>
+
+<!-- editor -->
+<dialog id="editDlg" class="sheet">
+  <form id="editForm" method="dialog">
+    <header>
+      <h2 id="eHeading">New entry</h2>
+      <button type="button" class="close" data-close aria-label="Close">×</button>
+    </header>
+    <label>Date &amp; time <input id="eDate" type="datetime-local" required></label>
+    <label>Title <input id="eTitle" type="text" placeholder="What happened?"></label>
+    <label>Entry <textarea id="eBody" rows="10" placeholder="Write freely…"></textarea></label>
+    <div class="photos-head">
+      <span>Photos</span>
+      <div class="sources">
+        <label class="btn">Upload…<input id="eFiles" type="file" accept="image/*" multiple hidden></label>
+        <button type="button" id="eLocal">Local photos…</button>
+        <button type="button" id="eNc">Nextcloud…</button>
+        <button type="button" id="eUrl">Link URL…</button>
+      </div>
+    </div>
+    <div id="ePhotos" class="photo-grid editable"><p class="drop">Drop photos here</p></div>
+    <p id="eStatus" class="status"></p>
+    <footer>
+      <button type="button" data-close>Cancel</button>
+      <button id="eSave" class="primary" type="submit">Save</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- browser for local / nextcloud -->
+<dialog id="browseDlg" class="sheet wide">
+  <div class="browse">
+    <header>
+      <h2 id="bTitle">Browse</h2>
+      <button type="button" class="close" data-close aria-label="Close">×</button>
+    </header>
+    <nav id="bCrumbs" class="crumbs"></nav>
+    <div id="bList" class="browse-grid"></div>
+    <footer>
+      <span id="bCount"></span>
+      <button type="button" data-close>Cancel</button>
+      <button type="button" id="bAdd" class="primary" disabled>Add selected</button>
+    </footer>
+  </div>
+</dialog>
+
+<!-- lightbox -->
+<dialog id="lightbox">
+  <img id="lbImg" alt="">
+  <div class="lb-bar"><span id="lbName"></span><a id="lbOpen" target="_blank" rel="noopener">Open original</a><button data-close>Close</button></div>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>
